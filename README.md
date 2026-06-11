@@ -1,36 +1,46 @@
 # Auto IA Videos
 
-Automacoes simples em Python + FFmpeg para preparar videos curtos, overlays de live, efeitos com transparencia e composicoes com audio.
+Automação em Python para preparar vídeos curtos, overlays de live, composições com áudio, fades e exportações com transparência usando FFmpeg.
 
-O projeto nasceu para acelerar tarefas repetitivas que normalmente seriam feitas com comandos longos de FFmpeg: remover fundo por cor, adicionar audio, criar fade no final, garantir ultimo trecho transparente e montar cenas.
+## Demonstração
 
-## Demo
+<video src="assets/demo.mp4" controls muted></video>
 
-Video de apresentacao em breve.
-
-Quando o video estiver pronto, adicione aqui:
-
-```md
-[Assista a demonstracao](URL_DO_VIDEO)
-```
+Se o vídeo não aparecer no GitHub, acesse diretamente: [assets/demo.mp4](assets/demo.mp4).
 
 ## O que o projeto faz
 
-- Junta video com audio externo.
-- Remove fundo por cor e exporta com transparencia.
-- Aplica fade out no final.
-- Forca os ultimos `0.20s` do video a ficarem 100% transparentes.
-- Junta 3 cenas e finaliza com transparencia.
-- Cria faixa preta semitransparente na parte inferior para overlays de live.
+- Junta vídeo com áudio externo.
+- Remove fundo por cor e exporta com transparência.
+- Aplica fade out no final do vídeo.
+- Força os últimos `0.20s` do vídeo a ficarem transparentes.
+- Junta cenas em sequência e finaliza com transparência.
+- Cria faixa preta semitransparente para overlays de live.
 
-## Requisitos
+## Tecnologias
 
-- Windows.
-- Python 3.
-- FFmpeg instalado.
-- `ffmpeg` e `ffprobe` configurados no PATH.
+- Python
+- FFmpeg
+- ffprobe
+- Manipulação de vídeo
+- Automação por scripts
 
-Verifique no terminal:
+## Scripts principais
+
+- `auto_ia_juntar_video_audio.py`: combina vídeo e áudio externo.
+- `auto_ia_remove_fundo.py`: remove fundo por cor e gera `.webm` com alpha.
+- `auto_ia_fade_transparente.py`: aplica fade final com transparência.
+- `auto_ia_final_020_transparente.py`: deixa apenas o final transparente.
+- `auto_ia_juntar_cenas_fade_final.py`: une três cenas e aplica fade final.
+- `auto_ia_preto_gradiente_60_40.py`: cria overlay inferior escuro e semitransparente.
+
+## Como rodar
+
+Pré-requisitos:
+
+- Windows
+- Python 3
+- FFmpeg e ffprobe no PATH
 
 ```powershell
 python --version
@@ -38,98 +48,14 @@ ffmpeg -version
 ffprobe -version
 ```
 
-## Como usar
-
-Clone ou baixe este repositorio, abra o terminal na pasta do projeto e rode um dos scripts:
+Execute um script:
 
 ```powershell
 python .\auto_ia_remove_fundo.py
 ```
 
-Cada script pede o caminho do arquivo. Voce pode arrastar o video/audio para o terminal quando ele pedir o caminho.
+Os scripts pedem os caminhos dos arquivos no terminal. É possível arrastar o vídeo ou áudio para o terminal quando o caminho for solicitado.
 
-Os arquivos finais sao salvos em `Downloads`.
+## Status
 
-## Scripts principais
-
-### `auto_ia_juntar_video_audio.py`
-
-Junta um video com um audio externo.
-
-Use quando precisar colocar uma trilha, efeito sonoro ou audio final em um video ja pronto.
-
-### `auto_ia_remove_fundo.py`
-
-Remove fundo por cor e exporta `.webm` com alpha.
-
-Cores disponiveis:
-
-- preto;
-- verde;
-- azul;
-- branco;
-- vermelho;
-- magenta;
-- amarelo;
-- ciano;
-- HEX personalizado.
-
-### `auto_ia_fade_transparente.py`
-
-Aplica fade out no final e tenta garantir transparencia total no trecho final.
-
-Use quando o video precisa desaparecer suavemente no fim.
-
-### `auto_ia_final_020_transparente.py`
-
-Mantem o video normal e deixa somente os ultimos `0.20s` 100% transparentes.
-
-Use quando voce nao quer mexer no fundo, nas cores ou no restante do video.
-
-### `auto_ia_so_fade_final_transparente.py`
-
-Aplica fade no alpha apenas no final e exporta `.webm` com transparencia.
-
-Use quando quiser fade suave sem remover fundo.
-
-### `auto_ia_juntar_cenas_fade_final.py`
-
-Junta 3 videos em ordem e aplica transparencia no final do video final.
-
-Use para montar uma animacao a partir de cenas separadas.
-
-### `auto_ia_preto_gradiente_60_40.py`
-
-Cria uma faixa preta semitransparente na parte inferior e deixa a parte superior transparente.
-
-Use para overlays 9:16 em live, quando a parte inferior pode escurecer sem tampar tudo.
-
-### `auto_ia_preto_gradiente_fade_final.py`
-
-Combina o efeito de faixa preta inferior com fade e transparencia no final.
-
-## Comandos rapidos
-
-Veja:
-
-- [COMANDOS_INICIAR.md](COMANDOS_INICIAR.md)
-- [COMO_FUNCIONA.md](COMO_FUNCIONA.md)
-
-## Formatos de saida
-
-- Use `.webm` quando precisar de transparencia.
-- Use `.mp4` quando nao precisar de transparencia.
-- Para overlays em live, prefira `.webm` com VP9 + alpha.
-
-## Cuidados
-
-- Remocao de fundo verde pode afetar partes do objeto se houver tons parecidos.
-- Transparencia em video exige reencode, entao alguns processos podem demorar.
-- Sempre teste o arquivo final no TikTok LIVE Studio antes de entregar.
-
-## Roadmap
-
-- Adicionar interface simples para escolher arquivos.
-- Criar presets para TikTok LIVE Studio.
-- Adicionar exemplos visuais antes/depois.
-- Incluir video de demonstracao no README.
+Projeto funcional, criado para acelerar tarefas repetitivas de edição e preparação de vídeos.

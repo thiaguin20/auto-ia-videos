@@ -1,0 +1,39 @@
+# Python
+__pycache__/
+*.py[cod]
+
+# Local generated media
+*.mp4
+*.webm
+*.mov
+*.mkv
+*.avi
+*.m4a
+*.mp3
+*.wav
+
+# Generated folders
+output/
+temp/
+tmp/
+auto_ia_temp_concat/
+
+# Local/editor files
+.env
+.venv/
+venv/
+.DS_Store
+Thumbs.db
+
+# Optional presentation/site exports
+dist/
+build/
+
+# Local portfolio/site experiments outside this automation package
+portfolio_Ias/
+index.html
+script.js
+styles.css
+deploy_portfolio_ias.ps1
+DEPLOY_VERCEL.md
+sync_videos_from_videosth.ps1
